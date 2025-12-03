@@ -1,0 +1,590 @@
+PROJECT TOPIC: Online Shopping System
+📌 Database Name: ShopDB 📌 Collections: Customers, Products, Orders, Category, Payments
+
+test> use ShopDB
+switched to db ShopDB
+ShopDB> db.createCollection('Customers')
+{ ok: 1 }
+ShopDB> db.createCollection('Products')
+{ ok: 1 }
+ShopDB> db.createCollection('Orders')
+{ ok: 1 }
+ShopDB> db.createCollection('Category')
+{ ok: 1 }
+ShopDB> db.createCollection('Payments')
+{ ok: 1 }
+
+
+1.Insert five sample documents into the Customers collection with fields: customer_id, name, email, phone, city
+
+db.Customers.insertMany([{Customer_id:1,Name:'Naila',Email:'naila@gmail.com',Phone:9778093413,City:'Orkattery'},
+... {
+... Customer_id:2,
+... Name:'Raniya',
+... Email:'raniya@gmail.com',
+... Phone:8628471397,
+... City:'Orkattery'},
+... {
+... Customer_id:3,
+... Name:'Rohini',
+... Email:'rohini@gmail.com',
+... Phone:8667861243,
+... City:'Vadakara'},
+... {
+... Customer_id:4,
+... Name:'Arathy',
+... Email:'arathy@gmail.com',
+... Phone:9462366512,
+... City:'Thalassery'},
+... {
+... Customer_id:5,
+... Name:'Adithya',
+... Email:'adithya@gmail.com',
+... Phone:9676564623,
+... City:'Panoor'}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('692fc3386b83a4fcf21e2626'),
+    '1': ObjectId('692fc3386b83a4fcf21e2627'),
+    '2': ObjectId('692fc3386b83a4fcf21e2628'),
+    '3': ObjectId('692fc3386b83a4fcf21e2629'),
+    '4': ObjectId('692fc3386b83a4fcf21e262a')
+  }
+}
+
+
+2.Insert five sample records into the Products collection with fields: product_id, product_name, category_id, price, stock.
+
+
+ShopDB> db.Products.insertMany([
+... {
+... Product_id:1,
+... Product_Name:'Wireless Mouse',
+... Category_id:1,
+... Price:799,
+... Stock:120},
+... {
+... Product_id:2,
+... Product_Name:'Mechanical Keyboard',
+... Category_id:2,
+... Price:2499,
+... Stock:60},
+... {
+... Product_id:3,
+... Product_Name:'USB-C Charger 20W',
+... Category_id:3,
+... Price:999,
+... Stock:70},
+... {
+... Product_id:4,
+... Product_Name:'Bluetooth Headphones',
+... Category_id:4,
+... Price:3499,
+... Stock:45},
+... {
+... Product_id:5,
+... Product_Name:'Laptop Stand',
+... Category_id:5,
+... Price:1299,
+... Stock:30}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('692fc63c6b83a4fcf21e262b'),
+    '1': ObjectId('692fc63c6b83a4fcf21e262c'),
+    '2': ObjectId('692fc63c6b83a4fcf21e262d'),
+    '3': ObjectId('692fc63c6b83a4fcf21e262e'),
+    '4': ObjectId('692fc63c6b83a4fcf21e262f')
+  }
+}
+
+3.Insert five sample records into the Orders collection with fields: order_id, customer_id, product_id, order_date, quantity, status.
+
+
+ShopDB> db.Orders.insertMany([ { Order_id:1, Customer_id:1, Product_id:1, Order_date:"2025-02-01", Quantity:2, Status: "Pending"}, { Order_id:2, Customer_id:2, Product_id:2, Order_date:"2025-02-03", Quantity:1, Status: "Shipped"}, { Order_id:3, Customer_id:3, Product_id:3, Order_date:"2025-02-05", Quantity:3, Status: "Delivered"}, { Order_id:4, Customer_id:4, Product_id:4, Order_date:"2025-02-06", Quantity:5, Status: "Cancelled"}, { Order_id:5,Customer_id:5,
+... Product_id:5,Order_date:"2025-02-07",Quantity:1,Status:'Processing'}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('692fcd7b6b83a4fcf21e2630'),
+    '1': ObjectId('692fcd7b6b83a4fcf21e2631'),
+    '2': ObjectId('692fcd7b6b83a4fcf21e2632'),
+    '3': ObjectId('692fcd7b6b83a4fcf21e2633'),
+    '4': ObjectId('692fcd7b6b83a4fcf21e2634')
+  }
+}
+
+4&5 same as next 2
+
+
+6.Display all customer details
+
+ShopDB> db.Customers.find()
+[
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2626'),
+    Customer_id: 1,
+    Name: 'Naila',
+    Email: 'naila@gmail.com',
+    Phone: 9778093413,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2627'),
+    Customer_id: 2,
+    Name: 'Raniya',
+    Email: 'raniya@gmail.com',
+    Phone: 8628471397,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2628'),
+    Customer_id: 3,
+    Name: 'Rohini',
+    Email: 'rohini@gmail.com',
+    Phone: 8667861243,
+    City: 'Vadakara'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2629'),
+    Customer_id: 4,
+    Name: 'Arathy',
+    Email: 'arathy@gmail.com',
+    Phone: 9462366512,
+    City: 'Thalassery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e262a'),
+    Customer_id: 5,
+    Name: 'Adithya',
+    Email: 'adithya@gmail.com',
+    Phone: 9676564623,
+    City: 'Panoor'
+  }
+]
+
+
+
+7.Show only the names and cities of all customers.
+
+ShopDB> db.Customers.find({},{Name:1,City:1,_id:0})
+[
+  { Name: 'Naila', City: 'Orkattery' },
+  { Name: 'Raniya', City: 'Orkattery' },
+  { Name: 'Rohini', City: 'Vadakara' },
+  { Name: 'Arathy', City: 'Thalassery' },
+  { Name: 'Adithya', City: 'Panoor' }
+]
+
+
+8.Display all products whose price is greater than 2000.
+
+ShopDB> db.Products.find({Price:{$gt:2000}})
+[
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262c'),
+    Product_id: 2,
+    Product_Name: 'Mechanical Keyboard',
+    Category_id: 2,
+    Price: 2499,
+    Stock: 60
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262e'),
+    Product_id: 4,
+    Product_Name: 'Bluetooth Headphones',
+    Category_id: 4,
+    Price: 3499,
+    Stock: 45
+  }
+]
+
+
+9.List all customers who belong to the city "Orkattery"
+
+ShopDB> db.Customers.find({City:'Orkattery'})
+[
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2626'),
+    Customer_id: 1,
+    Name: 'Naila',
+    Email: 'naila@gmail.com',
+    Phone: 9778093413,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2627'),
+    Customer_id: 2,
+    Name: 'Raniya',
+    Email: 'raniya@gmail.com',
+    Phone: 8628471397,
+    City: 'Orkattery'
+  }
+]
+
+
+10.Display products whose stock is between 20 and 35.
+
+ShopDB> db.Products.find({Stock:{$gte:20,$lte:35}})
+[
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262f'),
+    Product_id: 5,
+    Product_Name: 'Laptop Stand',
+    Category_id: 5,
+    Price: 1299,
+    Stock: 30
+  }
+]
+
+
+11.List orders with status = "Delivered".
+
+ShopDB> db.Orders.find({Status:'Delivered'})
+[
+  {
+    _id: ObjectId('692fcd7b6b83a4fcf21e2632'),
+    Order_id: 3,
+    Customer_id: 3,
+    Product_id: 3,
+    Order_date: '2025-02-05',
+    Quantity: 3,
+    Status: 'Delivered'
+  }
+]
+
+
+12. Display products sorted by price in descending order.
+
+ShopDB> db.Products.find().sort({ Price: -1 })
+[
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262e'),
+    Product_id: 4,
+    Product_Name: 'Bluetooth Headphones',
+    Category_id: 4,
+    Price: 3499,
+    Stock: 45
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262c'),
+    Product_id: 2,
+    Product_Name: 'Mechanical Keyboard',
+    Category_id: 2,
+    Price: 2499,
+    Stock: 60
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262f'),
+    Product_id: 5,
+    Product_Name: 'Laptop Stand',
+    Category_id: 5,
+    Price: 1299,
+    Stock: 30
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262d'),
+    Product_id: 3,
+    Product_Name: 'USB-C Charger 20W',
+    Category_id: 3,
+    Price: 999,
+    Stock: 70
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262b'),
+    Product_id: 1,
+    Product_Name: 'Wireless Mouse',
+    Category_id: 1,
+    Price: 799,
+    Stock: 120
+  }
+]
+
+
+13. Sort customers alphabetically by name.
+
+
+ShopDB> db.Customers.find().sort({ Name: 1 })
+[
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e262a'),
+    Customer_id: 5,
+    Name: 'Adithya',
+    Email: 'adithya@gmail.com',
+    Phone: 9676564623,
+    City: 'Panoor'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2629'),
+    Customer_id: 4,
+    Name: 'Arathy',
+    Email: 'arathy@gmail.com',
+    Phone: 9462366512,
+    City: 'Thalassery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2626'),
+    Customer_id: 1,
+    Name: 'Naila',
+    Email: 'naila@gmail.com',
+    Phone: 9778093413,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2627'),
+    Customer_id: 2,
+    Name: 'Raniya',
+    Email: 'raniya@gmail.com',
+    Phone: 8628471397,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2628'),
+    Customer_id: 3,
+    Name: 'Rohini',
+    Email: 'rohini@gmail.com',
+    Phone: 8667861243,
+    City: 'Vadakara'
+  }
+]
+
+14.Show top 3 most expensive products using a limit.
+
+ShopDB> db.Products.find().sort({ Price: -1 }).limit(3)
+[
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262e'),
+    Product_id: 4,
+    Product_Name: 'Bluetooth Headphones',
+    Category_id: 4,
+    Price: 3499,
+    Stock: 45
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262c'),
+    Product_id: 2,
+    Product_Name: 'Mechanical Keyboard',
+    Category_id: 2,
+    Price: 2499,
+    Stock: 60
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262f'),
+    Product_id: 5,
+    Product_Name: 'Laptop Stand',
+    Category_id: 5,
+    Price: 1299,
+    Stock: 30
+  }
+]
+
+
+
+15. Skip the first 2 customers and display the next customers
+
+ShopDB> db.Customers.find().skip(2)
+[
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2628'),
+    Customer_id: 3,
+    Name: 'Rohini',
+    Email: 'rohini@gmail.com',
+    Phone: 8667861243,
+    City: 'Vadakara'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2629'),
+    Customer_id: 4,
+    Name: 'Arathy',
+    Email: 'arathy@gmail.com',
+    Phone: 9462366512,
+    City: 'Thalassery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e262a'),
+    Customer_id: 5,
+    Name: 'Adithya',
+    Email: 'adithya@gmail.com',
+    Phone: 9676564623,
+    City: 'Panoor'
+  }
+]
+
+16. Count the total number of products.
+
+ShopDB> db.Products.count()
+DeprecationWarning: Collection.count() is deprecated. Use countDocuments or estimatedDocumentCount.
+5
+
+17. Find the highest price among all products.
+
+ShopDB> db.Products.find().sort({ Price: -1 }).limit(1)
+[
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262e'),
+    Product_id: 4,
+    Product_Name: 'Bluetooth Headphones',
+    Category_id: 4,
+    Price: 3499,
+    Stock: 45
+  }
+]
+
+18. Count the number of customers city-wise.
+
+ShopDB> db.Customers.aggregate([{$group:{_id: "$City",totalCustomers: { $sum: 1 }}}])
+[
+  { _id: 'Vadakara', totalCustomers: 1 },
+  { _id: 'Orkattery', totalCustomers: 2 },
+  { _id: 'Thalassery', totalCustomers: 1 },
+  { _id: 'Panoor', totalCustomers: 1 }
+]
+
+19. Calculate the total payment amount received from the Payments collection.
+
+ShopDB> db.Payments.aggregate([{$group:{_id:null,totalAmount: { $sum: '$amount' }}}])
+[ { _id: null, totalAmount: 9895 } ]
+
+
+20. Find the average stock of all products.
+
+ShopDB> db.Products.aggregate([{$group:{_id:null,avgStock: { $avg: '$Stock' }}}])
+[ { _id: null, avgStock: 65 } ]
+
+21. Count orders grouped by status (Delivered, Pending, Cancelled).
+
+ShopDB> db.Orders.aggregate([{$group:{_id: "$Status",totalOrders: { $sum: 1 }}}])
+[
+  { _id: 'Cancelled', totalOrders: 1 },
+  { _id: 'Delivered', totalOrders: 1 },
+  { _id: 'Pending', totalOrders: 1 },
+  { _id: 'Shipped', totalOrders: 1 },
+  { _id: 'Processing', totalOrders: 1 }
+]
+
+22. Display total product stock grouped by category.
+
+ShopDB> db.Products.aggregate([{$group: {_id: "$Category_id",totalStock: { $sum: "$Stock" }}}])
+[
+  { _id: 4, totalStock: 45 },
+  { _id: 3, totalStock: 70 },
+  { _id: 1, totalStock: 120 },
+  { _id: 2, totalStock: 60 },
+  { _id: 5, totalStock: 30 }
+]
+
+23. Update the email of the customer whose name = "Raniya".
+
+ShopDB> db.Customers.updateOne({ Name: "Raniya" },{ $set: { Email: "raniyaak4@gmail.com" }})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ShopDB> db.Customers.find()
+[
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2626'),
+    Customer_id: 1,
+    Name: 'Naila',
+    Email: 'naila@gmail.com',
+    Phone: 9778093413,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2627'),
+    Customer_id: 2,
+    Name: 'Raniya',
+    Email: 'raniyaak4@gmail.com',
+    Phone: 8628471397,
+    City: 'Orkattery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2628'),
+    Customer_id: 3,
+    Name: 'Rohini',
+    Email: 'rohini@gmail.com',
+    Phone: 8667861243,
+    City: 'Vadakara'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e2629'),
+    Customer_id: 4,
+    Name: 'Arathy',
+    Email: 'arathy@gmail.com',
+    Phone: 9462366512,
+    City: 'Thalassery'
+  },
+  {
+    _id: ObjectId('692fc3386b83a4fcf21e262a'),
+    Customer_id: 5,
+    Name: 'Adithya',
+    Email: 'adithya@gmail.com',
+    Phone: 9676564623,
+    City: 'Panoor'
+  }
+]
+
+24. Reduce the stock of a product after an order by decreasing 5 from its stock value.
+
+ShopDB> db.Products.updateOne({ Product_id:1 },{ $inc: { Stock: -5 } })
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ShopDB> db.Products.find()
+[
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262b'),
+    Product_id: 1,
+    Product_Name: 'Wireless Mouse',
+    Category_id: 1,
+    Price: 799,
+    Stock: 115
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262c'),
+    Product_id: 2,
+    Product_Name: 'Mechanical Keyboard',
+    Category_id: 2,
+    Price: 2499,
+    Stock: 60
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262d'),
+    Product_id: 3,
+    Product_Name: 'USB-C Charger 20W',
+    Category_id: 3,
+    Price: 999,
+    Stock: 70
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262e'),
+    Product_id: 4,
+    Product_Name: 'Bluetooth Headphones',
+    Category_id: 4,
+    Price: 3499,
+    Stock: 45
+  },
+  {
+    _id: ObjectId('692fc63c6b83a4fcf21e262f'),
+    Product_id: 5,
+    Product_Name: 'Laptop Stand',
+    Category_id: 5,
+    Price: 1299,
+    Stock: 30
+  }
+]
+
+
+25. Delete all cancelled orders from the Orders collection.
+
+{ acknowledged: true, deletedCount: 0 }
+ShopDB> db.Orders.deleteMany({ Status: "Cancelled" })
+{ acknowledged: true, deletedCount: 1 }
